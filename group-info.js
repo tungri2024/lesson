@@ -1,5 +1,5 @@
 /**
- * ふじみの日本語教室 お知らせ・団体画像 API 連携モジュール
+ * にほんご教室 お知らせ・団体画像 API 連携モジュール
  * - GET /api/public/group-activities/{groupId}/notice
  * - GET /api/group-activities/{groupId}/images
  * - GET /api/public/group-activities/{groupId}/images/{imageId}
@@ -18,7 +18,9 @@
     const I18N = {
         ja: {
             noticeBtn: 'お知らせ',
-            noticeModalTitle: '教室からのお知らせ',
+            noticeDetail: '詳細を見る',
+            noticeDefault: 'にほんご教室（ふじみ野ステラ・イースト）へようこそ！クリックしてお知らせを確認できます。',
+            noticeModalTitle: 'にほんご教室からのお知らせ',
             noticeEmpty: '現在、新しいお知らせはありません。',
             noticeError: 'お知らせの読み込みに失敗しました。しばらくしてから再度お試しください。',
             closeBtn: '閉じる',
@@ -31,7 +33,9 @@
         },
         easy: {
             noticeBtn: 'おしらせ',
-            noticeModalTitle: 'きょうしつからの おしらせ',
+            noticeDetail: 'みる',
+            noticeDefault: 'にほんご教室へ ようこそ！ここを おすと おしらせを みられます。',
+            noticeModalTitle: 'にほんご教室からの おしらせ',
             noticeEmpty: 'いま、あたらしい おしらせは ありません。',
             noticeError: 'おしらせを よみこめませんでした。',
             closeBtn: 'とじる',
@@ -44,7 +48,9 @@
         },
         en: {
             noticeBtn: 'Notice',
-            noticeModalTitle: 'Class Announcements',
+            noticeDetail: 'Details',
+            noticeDefault: 'Welcome to Nihongo Class! Click here to view class announcements.',
+            noticeModalTitle: 'Announcements from Nihongo Class',
             noticeEmpty: 'There are currently no new announcements.',
             noticeError: 'Failed to load announcements. Please try again later.',
             closeBtn: 'Close',
@@ -57,7 +63,9 @@
         },
         zh: {
             noticeBtn: '通知公告',
-            noticeModalTitle: '教室通知公告',
+            noticeDetail: '查看详情',
+            noticeDefault: '欢迎来到にほんご教室！点击此处可查看最新通知公告。',
+            noticeModalTitle: 'にほんご教室 通知公告',
             noticeEmpty: '目前暂无新通知。',
             noticeError: '通知加载失败，请稍后重试。',
             closeBtn: '关闭',
@@ -70,7 +78,9 @@
         },
         vi: {
             noticeBtn: 'Thông báo',
-            noticeModalTitle: 'Thông báo từ lớp học',
+            noticeDetail: 'Chi tiết',
+            noticeDefault: 'Chào mừng đến với Lớp học tiếng Nhật! Nhấp vào đây để xem thông báo.',
+            noticeModalTitle: 'Thông báo từ Lớp học tiếng Nhật',
             noticeEmpty: 'Hiện tại chưa có thông báo mới.',
             noticeError: 'Không thể tải thông báo. Vui lòng thử lại sau.',
             closeBtn: 'Đóng',
@@ -284,15 +294,41 @@
     }
 
     // ─────────────────────────────────────────────
-    // Header お知らせボタン更新
+    // Header お知らせスクロールバー更新
     // ─────────────────────────────────────────────
+    function ensureMarqueeStyle() {
+        if (document.getElementById('notice-marquee-style')) return;
+        const style = document.createElement('style');
+        style.id = 'notice-marquee-style';
+        style.textContent = `
+            @keyframes notice-marquee {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-100%); }
+            }
+            #header-notice-marquee {
+                display: inline-block;
+                padding-left: 100%;
+                white-space: nowrap;
+                animation: notice-marquee 20s linear infinite;
+            }
+            #header-notice-bar:hover #header-notice-marquee {
+                animation-play-state: paused;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
     function updateHeaderNoticeUI() {
-        const btn = document.getElementById('header-notice-btn');
+        ensureMarqueeStyle();
+        const bar = document.getElementById('header-notice-bar');
         const label = document.getElementById('header-notice-label');
+        const detailLabel = document.getElementById('header-notice-detail-label');
         const dot = document.getElementById('header-notice-dot');
-        if (!btn) return;
+        const marquee = document.getElementById('header-notice-marquee');
+        if (!bar) return;
 
         if (label) label.textContent = t('noticeBtn');
+        if (detailLabel) detailLabel.textContent = t('noticeDetail');
 
         const hasNotice = Boolean(state.noticeText && state.noticeText.trim().length > 0);
         if (dot) {
@@ -301,6 +337,11 @@
             } else {
                 dot.classList.add('hidden');
             }
+        }
+        if (marquee) {
+            marquee.textContent = hasNotice
+                ? state.noticeText.replace(/\s+/g, ' ').trim()
+                : t('noticeDefault');
         }
     }
 
@@ -385,9 +426,15 @@
     }
 
     function init() {
-        const noticeBtn = document.getElementById('header-notice-btn');
-        if (noticeBtn) {
-            noticeBtn.addEventListener('click', openNoticeModal);
+        const noticeBar = document.getElementById('header-notice-bar');
+        if (noticeBar) {
+            noticeBar.addEventListener('click', openNoticeModal);
+            noticeBar.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openNoticeModal();
+                }
+            });
         }
 
         document.addEventListener('keydown', (e) => {

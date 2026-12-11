@@ -20,7 +20,7 @@
         'https://fujimirv.jptungri.shop';
 
     const ACTIVITIES = {
-        STELLA: 41  // ふじみの日本語教室（ステラ・イースト）
+        STELLA: 41  // にほんご教室（ふじみ野ステラ・イースト）
     };
 
     const DAY_OF_WEEK_INDEX = {
@@ -94,7 +94,7 @@
         ja: {
             title: "開催日程・予約カレンダー",
             subtitle: "カレンダーの日付をクリックすると、その日の開催枠や空き状況を確認して直接ネット予約できます。",
-            tabStella: "ふじみの日本語教室（ステラ・イースト）",
+            tabStella: "にほんご教室（ふじみ野ステラ・イースト）",
             todayBtn: "今月",
             prevMonth: "前月",
             nextMonth: "翌月",
@@ -128,7 +128,7 @@
         easy: {
             title: "きょうしつの ひにち カレンダー",
             subtitle: "ひにちを おすと、やっている じかんや あいている せきが わかります。",
-            tabStella: "ふじみの日本語教室（ステラ・イースト）",
+            tabStella: "にほんご教室（ふじみ野ステラ・イースト）",
             todayBtn: "こんげつ",
             prevMonth: "まえの月",
             nextMonth: "つぎの月",
@@ -162,7 +162,7 @@
         zh: {
             title: "课程日程与在线预约日历",
             subtitle: "点击日历上的日期，即可查看当天的活动场次、时间地点及剩余名额，并可直接在线免费预约。",
-            tabStella: "富士见野日语教室（Stella East）",
+            tabStella: "にほんご教室（Stella East）",
             todayBtn: "本月",
             prevMonth: "上个月",
             nextMonth: "下个月",
@@ -196,7 +196,7 @@
         en: {
             title: "Schedule & Online Booking Calendar",
             subtitle: "Click on any date to check available sessions, locations, and remaining spots, and book online directly.",
-            tabStella: "Fujimino Japanese Class (Stella East)",
+            tabStella: "Nihongo Class (Stella East)",
             todayBtn: "Today",
             prevMonth: "Prev",
             nextMonth: "Next",
@@ -230,7 +230,7 @@
         vi: {
             title: "Lịch học & Đặt chỗ trực tuyến",
             subtitle: "Nhấp vào ngày bất kỳ trên lịch để xem khung giờ, địa điểm và số chỗ còn lại, sau đó đặt chỗ hoàn toàn miễn phí.",
-            tabStella: "Lớp học Fujimino (Stella East)",
+            tabStella: "Lớp học tiếng Nhật (Stella East)",
             todayBtn: "Hôm nay",
             prevMonth: "Tháng trước",
             nextMonth: "Tháng sau",
@@ -696,7 +696,7 @@
                         <div id="cal-tabs">
                             <button type="button" id="tab-btn-stella" style="${stellaTabStyle}">
                                 <i class="fa-solid fa-graduation-cap"></i>
-                                <span>${isMob ? 'ステラ・イースト' : t('tabStella')}</span>
+                                <span>${isMob ? 'にほんご教室' : t('tabStella')}</span>
                             </button>
                             ${isCustom ? `
                             <button type="button" id="tab-btn-custom" style="background:white;color:#1e1b4b;">
