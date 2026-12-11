@@ -189,7 +189,6 @@
 
     <!-- 多言語テキスト定義 (JavaScriptで切り替え) -->
     <span id="lang-data" class="hidden" data-ja='{
-            "top-switch-banner":"ふじみ野市のもう一つの日本語教室「みんなのいえ（亀久保）」はこちら ➔",
             "nav-home":"ホーム",
             "nav-purpose":"教室の目的",
             "nav-classes":"クラス案内",
@@ -198,7 +197,6 @@
             "nav-access":"日時・場所",
             "nav-faq":"よくある質問",
             "nav-contact":"お問い合わせ",
-            "nav-other-class":"みんなのいえ教室 ➔",
             "hero-badge":"ふじみ野市主催 ｜ 参加費無料",
             "hero-title":"ふじみの日本語教室",
             "hero-subtitle":"地域でつながる・共に豊かに暮らす。水曜・日曜開催の無料日本語教室",
@@ -283,10 +281,8 @@
             "contact-call-btn":"電話でお問い合わせ（049-266-9501）",
             "footer-title":"ふじみの日本語教室",
             "footer-sub":"ふじみ野市 社会教育課 地域学び係 実施事業",
-            "footer-minna-link":"もう一つの教室：みんなのいえ 日本語教室（亀久保）",
             "footer-rights":"© 2026 ふじみの日本語教室（ふじみ野市社会教育課）. All rights reserved."
         }' data-easy='{
-            "top-switch-banner":"ふじみ野市の もうひとつの きょうしつ「みんなのいえ（かめくぼ）」は こちら ➔",
             "nav-home":"ほーむ",
             "nav-purpose":"もくてき",
             "nav-classes":"くらす の あんない",
@@ -295,7 +291,6 @@
             "nav-access":"ばしょ・じかん",
             "nav-faq":"よくある しつもん",
             "nav-contact":"といあわせ",
-            "nav-other-class":"みんなのいえ きょうしつ ➔",
             "hero-badge":"ふじみのし 主催 ｜ お金は かかりません（０円）",
             "hero-title":"ふじみの日本語教室",
             "hero-subtitle":"地域（ちいき）で つながる・たのしく まなぶ。すいようび・にちようびの むりょう にほんごきょうしつ",
@@ -380,10 +375,8 @@
             "contact-call-btn":"電話を かける（049-266-9501）",
             "footer-title":"ふじみの日本語教室",
             "footer-sub":"ふじみ野市役所 社会教育課 地域学び係",
-            "footer-minna-link":"もうひとつの教室：みんなのいえ にほんごきょうしつ（かめくぼ）",
             "footer-rights":"© 2026 ふじみの日本語教室（ふじみ野市社会教育課）. All rights reserved."
         }' data-en='{
-            "top-switch-banner":"Check out another Japanese class in Fujimino: \"Minna no Ie (Kamekubo)\" ➔",
             "nav-home":"Home",
             "nav-purpose":"Purpose",
             "nav-classes":"Classes",
@@ -392,7 +385,6 @@
             "nav-access":"Access & Time",
             "nav-faq":"FAQ",
             "nav-contact":"Contact",
-            "nav-other-class":"Minna no Ie Class ➔",
             "hero-badge":"Organized by Fujimino City | Completely Free",
             "hero-title":"Fujimi Nihongo Class",
             "hero-subtitle":"Connect with the community, learn together. Free Japanese classes every Wednesday and Sunday",
@@ -477,19 +469,9 @@
             "contact-call-btn":"Call Social Education Division (049-266-9501)",
             "footer-title":"Fujimi Nihongo Class",
             "footer-sub":"Operated by Fujimino City Social Education Division",
-            "footer-minna-link":"Another Class in Fujimino: Minna no Ie Japanese Class (Kamekubo)",
             "footer-rights":"© 2026 Fujimi Nihongo Class (Fujimino City). All rights reserved."
         }'>
     </span>
-
-    <!-- 教室切り替えアナウンスバー (最上部) -->
-    <div
-        class="bg-gradient-to-r from-teal-600 via-emerald-600 to-cyan-600 text-white text-xs md:text-sm font-bold text-center py-2 px-4 shadow-sm relative z-50">
-        <a href="minna-no-ie.html" class="hover:underline flex items-center justify-center space-x-1.5 transition">
-            <i class="fa-solid fa-arrow-right-arrow-left text-sm"></i>
-            <span data-t="top-switch-banner">ふじみ野市のもう一つの日本語教室「みんなのいえ（亀久保）」はこちら ➔</span>
-        </a>
-    </div>
 
     <!-- ヘッダー（ナビゲーション） -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-teal-100">
@@ -528,17 +510,16 @@
                 <a href="#access" class="text-gray-600 hover:text-teal-600 transition" data-t="nav-access">日時・場所</a>
                 <a href="#faq" class="text-gray-600 hover:text-teal-600 transition" data-t="nav-faq">よくある質問</a>
                 <a href="#contact" class="text-gray-600 hover:text-teal-600 transition" data-t="nav-contact">お問い合わせ</a>
-
-                <!-- 相互リンクボタン -->
-                <a href="minna-no-ie.html"
-                    class="bg-orange-500 text-white px-3.5 py-1.5 rounded-full hover:bg-orange-600 transition shadow-sm font-bold text-xs flex items-center space-x-1">
-                    <i class="fa-solid fa-house-chimney-user"></i>
-                    <span data-t="nav-other-class">みんなのいえ教室 ➔</span>
-                </a>
             </nav>
 
-            <!-- 言語切り替え & モバイルメニューボタン -->
-            <div class="flex items-center space-x-3">
+            <!-- お知らせ・言語切り替え & モバイルメニューボタン -->
+            <div class="flex items-center space-x-2 md:space-x-3">
+                <button type="button" id="header-notice-btn"
+                    class="relative inline-flex items-center space-x-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 px-2.5 md:px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold transition shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-bullhorn text-amber-600"></i>
+                    <span id="header-notice-label">お知らせ</span>
+                    <span id="header-notice-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white"></span>
+                </button>
                 <!-- 言語セレクター -->
                 <div class="relative inline-block text-left text-xs md:text-sm">
                     <select id="langSelect" onchange="changeLanguage(this.value)"
@@ -582,13 +563,6 @@
                 data-t="nav-faq">よくある質問</a>
             <a href="#contact" onclick="toggleMobileMenu()" class="block text-gray-700 font-medium hover:text-teal-700"
                 data-t="nav-contact">お問い合わせ</a>
-
-            <!-- モバイルメニュー内 教室切り替えボタン -->
-            <a href="minna-no-ie.html" onclick="toggleMobileMenu()"
-                class="block bg-orange-500 text-white text-center py-2.5 rounded-xl font-bold hover:bg-orange-600 shadow">
-                <i class="fa-solid fa-house-chimney-user mr-1"></i>
-                <span data-t="nav-other-class">みんなのいえ教室 ➔</span>
-            </a>
         </div>
     </header>
 
@@ -1006,6 +980,25 @@
         </div>
     </section>
 
+    <!-- 団体画像ギャラリー セクション（API連携） -->
+    <section id="group-images-section" class="hidden py-16 bg-[#FCFBF7] border-t border-teal-100/60">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                <span class="inline-block bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider" id="gallery-badge-text">
+                    フォトギャラリー
+                </span>
+                <h2 class="font-friendly text-2xl md:text-3xl font-bold text-gray-900" id="gallery-title-text">
+                    教室の様子・写真
+                </h2>
+                <p class="text-xs md:text-sm text-gray-600" id="gallery-sub-text">
+                    画像をクリックすると原寸サイズで表示されます。
+                </p>
+                <div class="w-12 h-1 bg-teal-500 mx-auto rounded-full"></div>
+            </div>
+            <div id="group-images-gallery" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6"></div>
+        </div>
+    </section>
+
     <!-- 日時・場所・アクセス セクション -->
     <section id="access" class="py-16 bg-white border-t border-teal-100/60">
         <div class="max-w-6xl mx-auto px-4">
@@ -1285,13 +1278,6 @@
                 <p class="text-xs text-teal-200/80 leading-relaxed" data-t="footer-sub">
                     ふじみ野市 社会教育課 地域学び係 実施事業
                 </p>
-                <div class="pt-2">
-                    <a href="minna-no-ie.html"
-                        class="inline-flex items-center space-x-1.5 text-xs text-amber-300 hover:text-amber-200 hover:underline">
-                        <i class="fa-solid fa-house-chimney-user"></i>
-                        <span data-t="footer-minna-link">もう一つの教室：みんなのいえ 日本語教室（亀久保）</span>
-                    </a>
-                </div>
             </div>
 
             <!-- リンク -->
@@ -1299,8 +1285,6 @@
                 <h4 class="font-bold text-white border-b border-teal-800 pb-2 text-sm">Menu</h4>
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <a href="index.html" class="hover:text-white transition font-bold text-amber-300">➔ ポータルTOP</a>
-                    <a href="minna-no-ie.html" class="hover:text-white transition font-bold text-orange-300">➔
-                        みんなのいえ教室</a>
                     <a href="#purpose" class="hover:text-white transition" data-t="nav-purpose">教室の目的</a>
                     <a href="#classes" class="hover:text-white transition" data-t="nav-classes">クラス案内</a>
                     <a href="#kodomo" class="hover:text-white transition" data-t="nav-kodomo">こども教室</a>
@@ -1357,6 +1341,8 @@
 
             // セレクトボックスの選択状態を同期
             document.getElementById('langSelect').value = lang;
+            localStorage.setItem('preferredLang', lang);
+            window.dispatchEvent(new CustomEvent('languageChanged', { detail: lang }));
         }
 
         // モバイルメニューの表示切り替え
@@ -1391,6 +1377,7 @@
             changeLanguage('ja');
         };
     </script>
+    <script src="group-info.js"></script>
 </body>
 
 </html>

@@ -77,11 +77,19 @@
                     <span class="text-[10px] md:text-xs text-orange-600 font-semibold block">Fujimino Japanese Language Classes</span>
                 </div>
             </a>
-            <a href="index.html"
-                class="flex items-center space-x-1.5 text-sm text-orange-600 hover:text-orange-800 font-bold transition">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span class="hidden sm:inline">トップへ戻る</span>
-            </a>
+            <div class="flex items-center space-x-3">
+                <button type="button" id="header-notice-btn"
+                    class="relative inline-flex items-center space-x-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 px-2.5 md:px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold transition shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-bullhorn text-amber-600"></i>
+                    <span id="header-notice-label">お知らせ</span>
+                    <span id="header-notice-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white"></span>
+                </button>
+                <a href="index.html"
+                    class="flex items-center space-x-1.5 text-sm text-orange-600 hover:text-orange-800 font-bold transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span class="hidden sm:inline">トップへ戻る</span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -318,10 +326,6 @@
                             <div><strong>【ふじみの日本語教室】</strong><br><span class="text-xs">毎週水曜・日曜 10:00〜11:30<br>（ふじみ野ステラ・イースト 3F/2F）</span></div>
                         </li>
                         <li class="flex items-start space-x-2">
-                            <i class="fa-solid fa-clock text-amber-500 mt-0.5 shrink-0"></i>
-                            <div><strong>【みんなのいえ】</strong><br><span class="text-xs">日曜・水曜・第2第4土曜<br>（ふじみ野市亀久保2-9-34）</span></div>
-                        </li>
-                        <li class="flex items-start space-x-2">
                             <i class="fa-solid fa-laptop text-teal-500 mt-0.5 shrink-0"></i>
                             <div><strong>現地参加・リモート参加、どちらでもOK！</strong><br><span class="text-xs">教室に直接来ることも、オンラインでサポートすることも可能です。まずはご相談ください。</span></div>
                         </li>
@@ -419,11 +423,11 @@
             <div class="flex justify-center space-x-6 text-xs">
                 <a href="index.html" class="hover:text-orange-400 transition">トップページ</a>
                 <a href="stella-east.html" class="hover:text-teal-400 transition">ふじみの日本語教室</a>
-                <a href="minna-no-ie.html" class="hover:text-orange-400 transition">みんなのいえ</a>
             </div>
             <p class="text-xs text-gray-500">© 2026 ふじみ野市 無料日本語教室ポータル. All rights reserved.</p>
         </div>
     </footer>
 
+    <script src="group-info.js"></script>
 </body>
 </html>

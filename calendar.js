@@ -20,8 +20,7 @@
         'https://fujimirv.jptungri.shop';
 
     const ACTIVITIES = {
-        STELLA: 41,  // ふじみの日本語教室（ステラ・イースト）
-        MINNA: 28   // みんなのいえ 日本語教室（亀久保）
+        STELLA: 41  // ふじみの日本語教室（ステラ・イースト）
     };
 
     const DAY_OF_WEEK_INDEX = {
@@ -85,7 +84,6 @@
 
     function getTheme(activityId) {
         if (activityId === ACTIVITIES.STELLA) return THEMES.teal;
-        if (activityId === ACTIVITIES.MINNA) return THEMES.orange;
         return THEMES.indigo;
     }
 
@@ -97,7 +95,6 @@
             title: "開催日程・予約カレンダー",
             subtitle: "カレンダーの日付をクリックすると、その日の開催枠や空き状況を確認して直接ネット予約できます。",
             tabStella: "ふじみの日本語教室（ステラ・イースト）",
-            tabMinna: "みんなのいえ 日本語教室（亀久保）",
             todayBtn: "今月",
             prevMonth: "前月",
             nextMonth: "翌月",
@@ -132,7 +129,6 @@
             title: "きょうしつの ひにち カレンダー",
             subtitle: "ひにちを おすと、やっている じかんや あいている せきが わかります。",
             tabStella: "ふじみの日本語教室（ステラ・イースト）",
-            tabMinna: "みんなのいえ（かめくぼ）",
             todayBtn: "こんげつ",
             prevMonth: "まえの月",
             nextMonth: "つぎの月",
@@ -167,7 +163,6 @@
             title: "课程日程与在线预约日历",
             subtitle: "点击日历上的日期，即可查看当天的活动场次、时间地点及剩余名额，并可直接在线免费预约。",
             tabStella: "富士见野日语教室（Stella East）",
-            tabMinna: "大家的家 日语教室（龟久保）",
             todayBtn: "本月",
             prevMonth: "上个月",
             nextMonth: "下个月",
@@ -202,7 +197,6 @@
             title: "Schedule & Online Booking Calendar",
             subtitle: "Click on any date to check available sessions, locations, and remaining spots, and book online directly.",
             tabStella: "Fujimino Japanese Class (Stella East)",
-            tabMinna: "Minna no Ie Class (Kamekubo)",
             todayBtn: "Today",
             prevMonth: "Prev",
             nextMonth: "Next",
@@ -237,7 +231,6 @@
             title: "Lịch học & Đặt chỗ trực tuyến",
             subtitle: "Nhấp vào ngày bất kỳ trên lịch để xem khung giờ, địa điểm và số chỗ còn lại, sau đó đặt chỗ hoàn toàn miễn phí.",
             tabStella: "Lớp học Fujimino (Stella East)",
-            tabMinna: "Lớp Minna no Ie (Kamekubo)",
             todayBtn: "Hôm nay",
             prevMonth: "Tháng trước",
             nextMonth: "Tháng sau",
@@ -276,7 +269,6 @@
     function getDefaultActivityId() {
         if (urlParams.get('activityId')) return parseInt(urlParams.get('activityId'), 10);
         if (window.DEFAULT_ACTIVITY_ID) return window.DEFAULT_ACTIVITY_ID;
-        if (window.location.pathname.includes('minna')) return ACTIVITIES.MINNA;
         return ACTIVITIES.STELLA;
     }
 
@@ -449,8 +441,7 @@
 
         const th = getTheme(state.activityId);
         const isStella = state.activityId === ACTIVITIES.STELLA;
-        const isMinna = state.activityId === ACTIVITIES.MINNA;
-        const isCustom = !isStella && !isMinna;
+        const isCustom = !isStella;
         const customTitle = (state.monthData && state.monthData.activity && state.monthData.activity.title)
             ? state.monthData.activity.title
             : `Activity #${state.activityId}`;
@@ -458,12 +449,9 @@
         const [y, m] = state.currentYearMonth.split('-');
         const monthDisplay = `${y}年 ${parseInt(m, 10)}月`;
 
-        // タブのスタイル（ステラ・ミンナ固定色）
+        // タブのスタイル（ステラ固定色）
         const stellaTabStyle = isStella
             ? 'background:white;color:#134e4a;box-shadow:0 1px 3px rgba(0,0,0,.2);'
-            : 'background:transparent;color:rgba(255,255,255,0.9);';
-        const minnaTabStyle = isMinna
-            ? 'background:white;color:#7c2d12;box-shadow:0 1px 3px rgba(0,0,0,.2);'
             : 'background:transparent;color:rgba(255,255,255,0.9);';
 
         const isMob = window.innerWidth < 640;
@@ -490,9 +478,9 @@
                     flex-direction: column; 
                     gap: 0.6rem; 
                 }
-                #cal-tabs { 
-                    display: grid; 
-                    grid-template-columns: repeat(2, 1fr); 
+                #cal-tabs {
+                    display: grid;
+                    grid-template-columns: ${isCustom ? 'repeat(2, 1fr)' : '1fr'};
                     gap: 0.35rem; 
                     background: rgba(0,0,0,0.22); 
                     padding: 0.25rem; 
@@ -704,18 +692,14 @@
                                 ${t('subtitle')}
                             </p>
                         </div>
-                        <!-- 教室切り替えタブ（2列固定で横スクロール不要） -->
+                        <!-- 教室タブ -->
                         <div id="cal-tabs">
                             <button type="button" id="tab-btn-stella" style="${stellaTabStyle}">
                                 <i class="fa-solid fa-graduation-cap"></i>
                                 <span>${isMob ? 'ステラ・イースト' : t('tabStella')}</span>
                             </button>
-                            <button type="button" id="tab-btn-minna" style="${minnaTabStyle}">
-                                <i class="fa-solid fa-house-chimney-user"></i>
-                                <span>${isMob ? 'みんなのいえ' : t('tabMinna')}</span>
-                            </button>
                             ${isCustom ? `
-                            <button type="button" id="tab-btn-custom" style="background:white;color:#1e1b4b;grid-column: span 2;">
+                            <button type="button" id="tab-btn-custom" style="background:white;color:#1e1b4b;">
                                 <i class="fa-solid fa-calendar-check"></i>
                                 <span>${customTitle}</span>
                             </button>` : ''}
@@ -769,7 +753,6 @@
 
         // イベントバインド
         document.getElementById('tab-btn-stella').addEventListener('click', () => selectActivity(ACTIVITIES.STELLA));
-        document.getElementById('tab-btn-minna').addEventListener('click', () => selectActivity(ACTIVITIES.MINNA));
         document.getElementById('cal-prev-month').addEventListener('click', () => changeMonth(-1));
         document.getElementById('cal-next-month').addEventListener('click', () => changeMonth(1));
         document.getElementById('cal-today-btn').addEventListener('click', resetToToday);
@@ -950,7 +933,6 @@
 
         const th = getTheme(state.activityId);
         const isStella = state.activityId === ACTIVITIES.STELLA;
-        const isMinna = state.activityId === ACTIVITIES.MINNA;
 
         if (!state.selectedDate) {
             container.innerHTML = `<div style="text-align:center;padding:2rem;color:#9ca3af;font-size:0.85rem;">${t('clickDate')}</div>`;
@@ -1061,7 +1043,7 @@
                             <!-- 場所 -->
                             <div style="font-size:0.75rem;color:#6b7280;display:flex;align-items:flex-start;gap:0.4rem;background:rgba(255,255,255,0.7);padding:0.45rem 0.6rem;border-radius:0.6rem;border:1px solid #f3f4f6;">
                                 <i class="fa-solid fa-location-dot" style="color:${th.borderColor};margin-top:0.1rem;flex-shrink:0;"></i>
-                                <span style="line-height:1.5;">${slot.location || (isStella ? 'ふじみ野ステラ・イースト' : (isMinna ? 'みんなのいえ（亀久保）' : ''))}</span>
+                                <span style="line-height:1.5;">${slot.location || (isStella ? 'ふじみ野ステラ・イースト' : '')}</span>
                             </div>
                             <!-- 残り席 -->
                             <div>${remainHtml}</div>
@@ -1153,20 +1135,12 @@
     // ─────────────────────────────────────────────
     function initCardButtonBindings() {
         const stellaBtn = document.getElementById('stellaReserveBtn');
-        const minnaBtn = document.getElementById('minnaReserveBtn');
         const calSection = document.getElementById('calendar-section');
 
         if (stellaBtn && calSection) {
             stellaBtn.addEventListener('click', e => {
                 e.preventDefault();
                 selectActivity(ACTIVITIES.STELLA);
-                calSection.scrollIntoView({ behavior: 'smooth' });
-            });
-        }
-        if (minnaBtn && calSection) {
-            minnaBtn.addEventListener('click', e => {
-                e.preventDefault();
-                selectActivity(ACTIVITIES.MINNA);
                 calSection.scrollIntoView({ behavior: 'smooth' });
             });
         }
