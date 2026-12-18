@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ドキュメント・資料一覧｜にほんご教室（ふじみ野ステラ・イースト）</title>
+
+    <link rel="canonical" href="https://jp.fujimino.space/documents.html" />
+    <meta name="description"
+        content="埼玉県ふじみ野市の無料日本語教室「にほんご教室（ふじみ野ステラ・イースト）」の配布資料・ドキュメント一覧ページ。学習プリント、案内チラシ、スケジュール資料などをダウンロードできます。" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="ドキュメント・資料一覧｜にほんご教室" />
+    <meta property="og:description"
+        content="にほんご教室の配布資料・ドキュメントをダウンロードできます。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jp.fujimino.space/documents.html" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body { font-family: 'Noto Sans JP', 'Kiwi Maru', sans-serif; }
+        .font-friendly { font-family: 'Kiwi Maru', sans-serif; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+
+<body class="bg-[#FFFDF9] text-gray-800 flex flex-col min-h-screen">
+
+    <!-- ヘッダー（ナビゲーション） -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-orange-100">
+        <!-- お知らせスクロールバー（ヘッダー固定） -->
+        <div id="header-notice-bar" role="button" tabindex="0"
+            class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-white text-xs md:text-sm cursor-pointer hover:brightness-105 transition select-none border-b border-orange-600/20">
+            <div class="max-w-6xl mx-auto px-3 md:px-4 py-1.5 flex items-center gap-2.5 overflow-hidden">
+                <span class="shrink-0 inline-flex items-center gap-1 bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide">
+                    <i class="fa-solid fa-bullhorn text-yellow-200"></i>
+                    <span id="header-notice-label">お知らせ</span>
+                    <span id="header-notice-dot" class="hidden w-2 h-2 bg-rose-200 rounded-full animate-ping"></span>
+                </span>
+                <div class="relative flex-1 overflow-hidden h-5 flex items-center">
+                    <div id="header-notice-marquee" class="whitespace-nowrap inline-block font-medium text-xs md:text-sm will-change-transform">
+                        にほんご教室（ふじみ野ステラ・イースト）へようこそ！クリックしてお知らせを確認できます。
+                    </div>
+                </div>
+                <span class="shrink-0 text-[11px] text-white/90 hidden sm:inline-flex items-center gap-1 font-bold">
+                    <span id="header-notice-detail-label">詳細を見る</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </span>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- ロゴ -->
+            <a href="index.html" class="flex items-center space-x-2.5">
+                <div class="bg-gradient-to-br from-orange-500 to-amber-500 text-white p-2 rounded-xl w-10 h-10 flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-earth-asia text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-friendly text-lg md:text-xl font-bold text-gray-900 block leading-tight" data-i18n="siteTitle">にほんご教室</span>
+                    <span class="text-[10px] md:text-xs text-orange-600 font-semibold block" data-i18n="siteSub">ふじみ野ステラ・イースト ｜ 無料日本語教室</span>
+                </div>
+            </a>
+
+            <!-- デスクトップ ナビゲーション -->
+            <nav class="hidden lg:flex space-x-3 text-sm font-medium items-center">
+                <a href="index.html"
+                    class="text-gray-600 hover:text-orange-600 px-3 py-1.5 rounded-full transition font-bold text-xs flex items-center space-x-1.5">
+                    <i class="fa-solid fa-house"></i>
+                    <span data-i18n="navHome">ホーム</span>
+                </a>
+                <a href="index.html#calendar-section"
+                    class="bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 px-3.5 py-1.5 rounded-full transition font-bold text-xs flex items-center space-x-1.5 shadow-sm">
+                    <i class="fa-solid fa-calendar-days text-amber-600"></i>
+                    <span data-i18n="navCalendar">開催日程カレンダー</span>
+                </a>
+                <a href="stella-east.html"
+                    class="bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 px-3.5 py-1.5 rounded-full transition font-bold text-xs flex items-center space-x-1.5">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span data-i18n="navStella">教室案内</span>
+                </a>
+                <a href="documents.html"
+                    class="bg-indigo-600 text-white px-3.5 py-1.5 rounded-full font-bold text-xs flex items-center space-x-1.5 shadow-sm">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span data-i18n="navDocs">ドキュメント</span>
+                </a>
+                <a href="volunteer.html"
+                    class="bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 px-3.5 py-1.5 rounded-full transition font-bold text-xs flex items-center space-x-1.5">
+                    <i class="fa-solid fa-hands-holding-heart"></i>
+                    <span data-i18n="navVolunteer">ボランティア募集中</span>
+                </a>
+            </nav>
+
+            <!-- 言語切り替え & モバイルメニューボタン -->
+            <div class="flex items-center space-x-3">
+                <div class="relative inline-block text-left text-xs md:text-sm">
+                    <select id="langSelect"
+                        class="bg-orange-50 border border-orange-200 text-orange-700 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-orange-400 cursor-pointer font-medium">
+                        <option value="ja">🇯🇵 日本語</option>
+                        <option value="easy">🇯🇵 やさしい日本語</option>
+                        <option value="zh">🇨🇳 中文</option>
+                        <option value="en">🇺🇸 English</option>
+                        <option value="vi">🇻🇳 Tiếng Việt</option>
+                    </select>
+                </div>
+                <button id="mobileMenuBtn" class="lg:hidden text-gray-600 hover:text-orange-500 focus:outline-none p-1" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- モバイルナビゲーション -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-orange-50 border-t border-orange-100 px-4 py-4 space-y-3 shadow-inner">
+            <a href="index.html"
+                class="block bg-white text-gray-800 text-center py-2.5 rounded-xl font-bold border border-orange-200 hover:bg-orange-100">
+                <i class="fa-solid fa-house mr-1"></i>
+                <span data-i18n="navHome">ホーム</span>
+            </a>
+            <a href="index.html#calendar-section"
+                class="block bg-gradient-to-r from-amber-500 to-orange-500 text-white text-center py-2.5 rounded-xl font-bold hover:opacity-95 shadow">
+                <i class="fa-solid fa-calendar-days mr-1"></i>
+                <span data-i18n="navCalendar">開催日程カレンダー</span> ➔
+            </a>
+            <a href="stella-east.html"
+                class="block bg-teal-600 text-white text-center py-2.5 rounded-xl font-bold hover:bg-teal-700 shadow">
+                <i class="fa-solid fa-graduation-cap mr-1"></i>
+                <span data-i18n="navStella">教室案内</span> ➔
+            </a>
+            <a href="documents.html"
+                class="block bg-indigo-600 text-white text-center py-2.5 rounded-xl font-bold shadow">
+                <i class="fa-solid fa-file-lines mr-1"></i>
+                <span data-i18n="navDocs">ドキュメント</span>
+            </a>
+            <a href="volunteer.html"
+                class="block bg-rose-500 text-white text-center py-2.5 rounded-xl font-bold hover:bg-rose-600 shadow">
+                <i class="fa-solid fa-hands-holding-heart mr-1"></i>
+                <span data-i18n="navVolunteer">ボランティア募集中</span> ➔
+            </a>
+        </div>
+    </header>
+
+    <!-- タイトルバナー -->
+    <section class="relative bg-gradient-to-b from-indigo-50/80 via-orange-50/40 to-[#FFFDF9] py-12 md:py-16 border-b border-indigo-100">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-3">
+            <span class="inline-flex items-center gap-1.5 bg-indigo-100 text-indigo-700 text-xs md:text-sm px-4 py-1.5 rounded-full font-bold tracking-wider">
+                <i class="fa-solid fa-folder-open"></i>
+                <span data-i18n="heroBadge">公開ドキュメント・配布資料</span>
+            </span>
+            <h1 class="font-friendly text-3xl md:text-4xl font-bold text-gray-900" data-i18n="heroTitle">
+                にほんご教室 ドキュメント一覧
+            </h1>
+            <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed" data-i18n="heroLead">
+                にほんご教室のご案内チラシ、学習資料、配布ドキュメントなどをダウンロードしてご覧いただけます。
+            </p>
+            <div class="w-16 h-1.5 bg-indigo-400 mx-auto rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- ドキュメント一覧セクション -->
+    <main class="flex-1 py-12 md:py-16">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="text-sm text-gray-600 flex items-center gap-2">
+                    <i class="fa-solid fa-file-arrow-down text-indigo-600"></i>
+                    <span id="doc-group-name" class="font-bold text-gray-800">にほんご教室</span>
+                    <span id="doc-count-badge" class="hidden bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+                </div>
+                <button type="button" id="doc-refresh-btn"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-lg transition">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span data-i18n="refreshBtn">最新の情報に更新</span>
+                </button>
+            </div>
+
+            <div id="documents-container">
+                <div class="bg-white rounded-3xl border border-indigo-100 shadow-sm p-10 text-center text-gray-500">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl text-indigo-500 mb-3"></i>
+                    <p class="text-sm" data-i18n="loadingText">ドキュメントを読み込み中です...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-gray-300 py-10 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-4">
+            <div class="flex items-center justify-center space-x-2">
+                <div class="bg-orange-500 text-white p-1.5 rounded-lg">
+                    <i class="fa-solid fa-earth-asia text-sm"></i>
+                </div>
+                <span class="font-friendly text-base font-bold text-white" data-i18n="siteTitle">にほんご教室</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs">
+                <a href="index.html" class="hover:text-orange-400 transition" data-i18n="navHome">ホーム</a>
+                <a href="stella-east.html" class="hover:text-teal-400 transition" data-i18n="navStella">教室案内</a>
+                <a href="documents.html" class="hover:text-indigo-400 transition" data-i18n="navDocs">ドキュメント</a>
+                <a href="volunteer.html" class="hover:text-rose-400 transition" data-i18n="navVolunteer">ボランティア募集中</a>
+            </div>
+            <p class="text-xs text-gray-500" data-i18n="footerRights">© 2026 にほんご教室（ふじみ野市）. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const API_BASE = urlParams.get('apiBase') ||
+                localStorage.getItem('CALENDAR_API_BASE') ||
+                window.CALENDAR_API_BASE ||
+                'https://fujimirv.jptungri.shop';
+            const ACTIVITY_ID = parseInt(urlParams.get('activityId') || '41', 10);
+
+            const I18N = {
+                ja: {
+                    siteTitle: 'にほんご教室',
+                    siteSub: 'ふじみ野ステラ・イースト ｜ 無料日本語教室',
+                    navHome: 'ホーム',
+                    navCalendar: '開催日程カレンダー',
+                    navStella: '教室案内',
+                    navDocs: 'ドキュメント',
+                    navVolunteer: 'ボランティア募集中',
+                    heroBadge: '公開ドキュメント・配布資料',
+                    heroTitle: 'にほんご教室 ドキュメント一覧',
+                    heroLead: 'にほんご教室のご案内チラシ、学習資料、配布ドキュメントなどをダウンロードしてご覧いただけます。',
+                    refreshBtn: '最新の情報に更新',
+                    loadingText: 'ドキュメントを読み込み中です...',
+                    emptyTitle: '現在、公開されているドキュメントはありません',
+                    emptySub: '新しい資料が公開されると、こちらからダウンロードできるようになります。',
+                    errorTitle: 'ドキュメントの取得に失敗しました',
+                    errorSub: '通信状況をご確認のうえ、再読み込みしてください。',
+                    retryBtn: '再試行',
+                    downloadBtn: 'ダウンロード',
+                    countSuffix: '件',
+                    footerRights: '© 2026 にほんご教室（ふじみ野市）. All rights reserved.'
+                },
+                easy: {
+                    siteTitle: 'にほんご教室',
+                    siteSub: 'ふじみのし むりょう にほんごきょうしつ',
+                    navHome: 'ほーむ',
+                    navCalendar: 'カレンダー',
+                    navStella: 'きょうしつの あんない',
+                    navDocs: 'しりょう・プリント',
+                    navVolunteer: 'ボランティア',
+                    heroBadge: 'しりょう・プリント',
+                    heroTitle: 'にほんご教室の しりょう',
+                    heroLead: 'にほんご教室の あんないや、べんきょうの プリントを ダウンロード できます。',
+                    refreshBtn: 'あたらしく する',
+                    loadingText: 'しりょうを よみこんでいます...',
+                    emptyTitle: 'いま、しりょうは ありません',
+                    emptySub: 'あたらしい しりょうが でたら、ここから ダウンロード できます。',
+                    errorTitle: 'しりょうを よみこめませんでした',
+                    errorSub: 'もういちど ためしてください。',
+                    retryBtn: 'もういちど',
+                    downloadBtn: 'ダウンロード',
+                    countSuffix: 'けん',
+                    footerRights: '© 2026 にほんご教室（ふじみ野市）. All rights reserved.'
+                },
+                en: {
+                    siteTitle: 'Nihongo Class',
+                    siteSub: 'Fujimino Stella East | Free Japanese Class',
+                    navHome: 'Home',
+                    navCalendar: 'Calendar',
+                    navStella: 'Class Info',
+                    navDocs: 'Documents',
+                    navVolunteer: 'Volunteer',
+                    heroBadge: 'Public Documents & Handouts',
+                    heroTitle: 'Nihongo Class Documents',
+                    heroLead: 'Download flyers, study handouts, and public documents for Nihongo Class.',
+                    refreshBtn: 'Refresh',
+                    loadingText: 'Loading documents...',
+                    emptyTitle: 'No documents are currently available',
+                    emptySub: 'New handouts and documents will appear here once published.',
+                    errorTitle: 'Failed to load documents',
+                    errorSub: 'Please check your connection and try again.',
+                    retryBtn: 'Retry',
+                    downloadBtn: 'Download',
+                    countSuffix: 'files',
+                    footerRights: '© 2026 Nihongo Class (Fujimino City). All rights reserved.'
+                },
+                zh: {
+                    siteTitle: 'にほんご教室',
+                    siteSub: '富士见野 Stella East ｜ 免费日语教室',
+                    navHome: '首页',
+                    navCalendar: '活动日历',
+                    navStella: '教室介绍',
+                    navDocs: '文档资料',
+                    navVolunteer: '招募志愿者',
+                    heroBadge: '公开文档・学习资料',
+                    heroTitle: 'にほんご教室 文档资料一览',
+                    heroLead: '可下载查看にほんご教室的宣传单页、学习资料与公开文档。',
+                    refreshBtn: '刷新列表',
+                    loadingText: '正在加载文档列表...',
+                    emptyTitle: '暂无公开文档',
+                    emptySub: '发布新资料后，可在此页面直接下载。',
+                    errorTitle: '文档加载失败',
+                    errorSub: '请检查网络后点击重试。',
+                    retryBtn: '重试',
+                    downloadBtn: '下载文档',
+                    countSuffix: '份',
+                    footerRights: '© 2026 にほんご教室（富士见野市）. All rights reserved.'
+                },
+                vi: {
+                    siteTitle: 'Lớp học tiếng Nhật',
+                    siteSub: 'Fujimino Stella East | Lớp tiếng Nhật miễn phí',
+                    navHome: 'Trang chủ',
+                    navCalendar: 'Lịch học',
+                    navStella: 'Giới thiệu',
+                    navDocs: 'Tài liệu',
+                    navVolunteer: 'Tình nguyện viên',
+                    heroBadge: 'Tài liệu công khai',
+                    heroTitle: 'Danh sách tài liệu lớp học',
+                    heroLead: 'Tải xuống tờ rơi hướng dẫn và tài liệu học tập của lớp học tiếng Nhật.',
+                    refreshBtn: 'Làm mới',
+                    loadingText: 'Đang tải danh sách tài liệu...',
+                    emptyTitle: 'Hiện chưa có tài liệu nào',
+                    emptySub: 'Tài liệu mới sẽ hiển thị tại đây khi được công khai.',
+                    errorTitle: 'Không thể tải tài liệu',
+                    errorSub: 'Vui lòng kiểm tra kết nối và thử lại.',
+                    retryBtn: 'Thử lại',
+                    downloadBtn: 'Tải xuống',
+                    countSuffix: 'tài liệu',
+                    footerRights: '© 2026 Lớp học tiếng Nhật Fujimino. All rights reserved.'
+                }
+            };
+
+            const state = {
+                lang: localStorage.getItem('preferredLang') || 'ja',
+                loading: true,
+                error: false,
+                activityTitle: '',
+                documents: []
+            };
+
+            function t(key) {
+                const dict = I18N[state.lang] || I18N.ja;
+                return dict[key] || I18N.ja[key] || key;
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function applyI18n() {
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.getAttribute('data-i18n');
+                    el.textContent = t(key);
+                });
+                const sel = document.getElementById('langSelect');
+                if (sel && I18N[state.lang]) sel.value = state.lang;
+            }
+
+            function formatBytes(bytes) {
+                if (typeof bytes !== 'number' || isNaN(bytes) || bytes < 0) return '';
+                if (bytes < 1024) return `${bytes} B`;
+                if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+                return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+            }
+
+            function getFileIcon(mimeOrName) {
+                const s = (mimeOrName || '').toLowerCase();
+                if (s.includes('pdf')) return { icon: 'fa-file-pdf', cls: 'text-rose-500 bg-rose-50' };
+                if (s.includes('word') || s.includes('.doc')) return { icon: 'fa-file-word', cls: 'text-blue-600 bg-blue-50' };
+                if (s.includes('excel') || s.includes('sheet') || s.includes('.xls') || s.includes('.csv')) return { icon: 'fa-file-excel', cls: 'text-emerald-600 bg-emerald-50' };
+                if (s.includes('powerpoint') || s.includes('presentation') || s.includes('.ppt')) return { icon: 'fa-file-powerpoint', cls: 'text-orange-500 bg-orange-50' };
+                if (s.includes('image') || s.includes('.png') || s.includes('.jpg') || s.includes('.jpeg')) return { icon: 'fa-file-image', cls: 'text-purple-500 bg-purple-50' };
+                return { icon: 'fa-file-lines', cls: 'text-indigo-600 bg-indigo-50' };
+            }
+
+            function getDownloadUrl(doc) {
+                const raw = doc.downloadUrl || doc.fileUrl || doc.url;
+                if (raw) {
+                    return raw.startsWith('http') ? raw : `${API_BASE}${raw}`;
+                }
+                return `${API_BASE}/api/public/group-activities/${ACTIVITY_ID}/documents/${doc.id}/file`;
+            }
+
+            function renderDocuments() {
+                const container = document.getElementById('documents-container');
+                const groupNameEl = document.getElementById('doc-group-name');
+                const countBadge = document.getElementById('doc-count-badge');
+
+                if (groupNameEl && state.activityTitle) {
+                    groupNameEl.textContent = state.activityTitle;
+                }
+
+                if (state.loading) {
+                    countBadge.classList.add('hidden');
+                    container.innerHTML = `
+                        <div class="bg-white rounded-3xl border border-indigo-100 shadow-sm p-10 text-center text-gray-500">
+                            <i class="fa-solid fa-spinner fa-spin text-2xl text-indigo-500 mb-3"></i>
+                            <p class="text-sm">${escapeHtml(t('loadingText'))}</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (state.error) {
+                    countBadge.classList.add('hidden');
+                    container.innerHTML = `
+                        <div class="bg-white rounded-3xl border border-rose-100 shadow-sm p-10 text-center space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto text-xl">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <h2 class="font-bold text-gray-800">${escapeHtml(t('errorTitle'))}</h2>
+                            <p class="text-xs text-gray-500">${escapeHtml(t('errorSub'))}</p>
+                            <button type="button" id="doc-retry-btn"
+                                class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>${escapeHtml(t('retryBtn'))}</span>
+                            </button>
+                        </div>
+                    `;
+                    document.getElementById('doc-retry-btn').addEventListener('click', loadDocuments);
+                    return;
+                }
+
+                if (!state.documents || state.documents.length === 0) {
+                    countBadge.classList.add('hidden');
+                    container.innerHTML = `
+                        <div class="bg-white rounded-3xl border border-indigo-100 shadow-sm p-12 text-center space-y-3">
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-400 flex items-center justify-center mx-auto text-2xl">
+                                <i class="fa-regular fa-folder-open"></i>
+                            </div>
+                            <h2 class="font-bold text-gray-800 text-base">${escapeHtml(t('emptyTitle'))}</h2>
+                            <p class="text-xs text-gray-500 max-w-md mx-auto">${escapeHtml(t('emptySub'))}</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                countBadge.textContent = `${state.documents.length} ${t('countSuffix')}`;
+                countBadge.classList.remove('hidden');
+
+                container.innerHTML = `
+                    <div class="grid md:grid-cols-2 gap-4 md:gap-5">
+                        ${state.documents.map((doc) => {
+                            const title = escapeHtml(doc.title || doc.name || doc.originalName || doc.fileName || `Document #${doc.id}`);
+                            const fileName = escapeHtml(doc.originalName || doc.fileName || '');
+                            const desc = escapeHtml(doc.description || doc.notes || '');
+                            const sizeText = formatBytes(doc.fileSize ?? doc.size);
+                            const dateText = escapeHtml((doc.updatedAt || doc.createdAt || '').toString().slice(0, 10));
+                            const fileIcon = getFileIcon(`${doc.mimeType || doc.contentType || ''} ${fileName}`);
+                            const downloadUrl = escapeHtml(getDownloadUrl(doc));
+
+                            return `
+                                <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
+                                    <div class="flex items-start gap-3.5">
+                                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-xl ${fileIcon.cls}">
+                                            <i class="fa-solid ${fileIcon.icon}"></i>
+                                        </div>
+                                        <div class="min-w-0 flex-1 space-y-1">
+                                            <h3 class="font-bold text-gray-900 text-sm md:text-base leading-snug break-words">${title}</h3>
+                                            ${fileName && fileName !== title ? `<p class="text-[11px] text-gray-400 truncate">${fileName}</p>` : ''}
+                                            ${desc ? `<p class="text-xs text-gray-600 leading-relaxed pt-1 whitespace-pre-wrap">${desc}</p>` : ''}
+                                            <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-gray-400">
+                                                ${sizeText ? `<span><i class="fa-solid fa-weight-hanging mr-1"></i>${escapeHtml(sizeText)}</span>` : ''}
+                                                ${dateText ? `<span><i class="fa-regular fa-calendar mr-1"></i>${dateText}</span>` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end pt-2 border-t border-gray-100">
+                                        <a href="${downloadUrl}" target="_blank" rel="noopener noreferrer" download
+                                            class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">
+                                            <i class="fa-solid fa-download"></i>
+                                            <span>${escapeHtml(t('downloadBtn'))}</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            async function loadDocuments() {
+                state.loading = true;
+                state.error = false;
+                renderDocuments();
+
+                try {
+                    const res = await fetch(`${API_BASE}/api/public/group-activities/${ACTIVITY_ID}/documents`);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    state.activityTitle = (data && data.activityTitle) ? data.activityTitle : '';
+                    state.documents = (data && Array.isArray(data.documents)) ? data.documents : (Array.isArray(data) ? data : []);
+                } catch (err) {
+                    console.warn('Documents API error:', err);
+                    state.error = true;
+                    state.documents = [];
+                }
+                state.loading = false;
+                renderDocuments();
+            }
+
+            document.getElementById('langSelect').addEventListener('change', (e) => {
+                state.lang = e.target.value;
+                localStorage.setItem('preferredLang', state.lang);
+                applyI18n();
+                renderDocuments();
+                window.dispatchEvent(new CustomEvent('languageChanged', { detail: state.lang }));
+            });
+
+            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                const menu = document.getElementById('mobileMenu');
+                const icon = document.querySelector('#mobileMenuBtn i');
+                menu.classList.toggle('hidden');
+                icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+            });
+
+            document.getElementById('doc-refresh-btn').addEventListener('click', loadDocuments);
+
+            applyI18n();
+            loadDocuments();
+        })();
+    </script>
+    <script src="group-info.js"></script>
+</body>
+
+</html>
