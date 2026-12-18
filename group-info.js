@@ -29,7 +29,13 @@
             gallerySub: '画像をクリックすると原寸サイズで表示されます。',
             openOriginal: '原画像を新しいタブで開く',
             prevImg: '前の写真',
-            nextImg: '次の写真'
+            nextImg: '次の写真',
+            eventsBadge: 'イベント情報',
+            eventsTitle: '教室のイベント・お知らせ企画',
+            eventsSub: 'にほんご教室で開催予定・関連するイベントのご案内です。',
+            eventLocation: '場所',
+            eventPeople: '対象・人物',
+            eventNotes: '備考'
         },
         easy: {
             noticeBtn: 'おしらせ',
@@ -44,7 +50,13 @@
             gallerySub: 'しゃしんを おすと おおきく みられます。',
             openOriginal: 'もとの しゃしんを ひらく',
             prevImg: 'まえの しゃしん',
-            nextImg: 'つぎの しゃしん'
+            nextImg: 'つぎの しゃしん',
+            eventsBadge: 'イベント',
+            eventsTitle: 'きょうしつの イベント',
+            eventsSub: 'にほんご教室の イベントの ごあんない です。',
+            eventLocation: 'ばしょ',
+            eventPeople: 'ひと・さんかしゃ',
+            eventNotes: 'メモ'
         },
         en: {
             noticeBtn: 'Notice',
@@ -59,7 +71,13 @@
             gallerySub: 'Click any photo to view the original full-size image.',
             openOriginal: 'Open original image',
             prevImg: 'Previous',
-            nextImg: 'Next'
+            nextImg: 'Next',
+            eventsBadge: 'Events',
+            eventsTitle: 'Class Events',
+            eventsSub: 'Upcoming and featured events for Nihongo Class.',
+            eventLocation: 'Location',
+            eventPeople: 'Participants / People',
+            eventNotes: 'Notes'
         },
         zh: {
             noticeBtn: '通知公告',
@@ -74,7 +92,13 @@
             gallerySub: '点击图片可查看原图。',
             openOriginal: '在新标签页打开原图',
             prevImg: '上一张',
-            nextImg: '下一张'
+            nextImg: '下一张',
+            eventsBadge: '活动信息',
+            eventsTitle: '教室活动・Event',
+            eventsSub: 'にほんご教室举办或相关的活动信息。',
+            eventLocation: '地点',
+            eventPeople: '人物・参与对象',
+            eventNotes: '备注'
         },
         vi: {
             noticeBtn: 'Thông báo',
@@ -89,7 +113,13 @@
             gallerySub: 'Nhấp vào ảnh để xem ảnh gốc kích thước đầy đủ.',
             openOriginal: 'Mở ảnh gốc trong tab mới',
             prevImg: 'Ảnh trước',
-            nextImg: 'Ảnh sau'
+            nextImg: 'Ảnh sau',
+            eventsBadge: 'Sự kiện',
+            eventsTitle: 'Sự kiện lớp học',
+            eventsSub: 'Thông tin các sự kiện tại Lớp học tiếng Nhật.',
+            eventLocation: 'Địa điểm',
+            eventPeople: 'Đối tượng / Người tham gia',
+            eventNotes: 'Ghi chú'
         }
     };
 
@@ -124,6 +154,7 @@
         noticeError: false,
         noticeText: '',
         images: [],
+        events: [],
         lightboxIndex: -1
     };
 
@@ -237,32 +268,32 @@
         document.body.style.overflow = '';
     }
 
+    function resolveApiUrl(pathOrUrl) {
+        if (!pathOrUrl) return '';
+        return pathOrUrl.startsWith('http') ? pathOrUrl : `${API_BASE}${pathOrUrl}`;
+    }
+
     function getImageUrl(img) {
         if (img.url) {
-            return img.url.startsWith('http') ? img.url : `${API_BASE}${img.url}`;
+            return resolveApiUrl(img.url);
         }
         return `${API_BASE}/api/public/group-activities/${GROUP_ID}/images/${img.id}`;
     }
 
-    function openLightbox(index) {
-        if (index < 0 || index >= state.images.length) return;
+    function showLightboxImage(fullUrl, caption, showNav) {
         ensureModals();
-        state.lightboxIndex = index;
-        const img = state.images[index];
-        const fullUrl = getImageUrl(img);
-
         const lbImg = document.getElementById('lb-img');
         lbImg.src = fullUrl;
-        lbImg.alt = img.originalName || '団体画像';
+        lbImg.alt = caption || '画像';
 
-        document.getElementById('lb-caption').textContent = img.originalName || '';
+        document.getElementById('lb-caption').textContent = caption || '';
         const origLink = document.getElementById('lb-original-link');
         origLink.href = fullUrl;
         document.getElementById('lb-original-label').textContent = t('openOriginal');
 
         const prevBtn = document.getElementById('lb-prev-btn');
         const nextBtn = document.getElementById('lb-next-btn');
-        if (state.images.length > 1) {
+        if (showNav && state.images.length > 1) {
             prevBtn.classList.remove('hidden');
             nextBtn.classList.remove('hidden');
             prevBtn.setAttribute('aria-label', t('prevImg'));
@@ -276,6 +307,19 @@
         modal.classList.remove('hidden');
         modal.classList.add('flex');
         document.body.style.overflow = 'hidden';
+    }
+
+    function openLightbox(index) {
+        if (index < 0 || index >= state.images.length) return;
+        state.lightboxIndex = index;
+        const img = state.images[index];
+        showLightboxImage(getImageUrl(img), img.originalName || '', true);
+    }
+
+    function openSingleImageLightbox(fullUrl, caption) {
+        if (!fullUrl) return;
+        state.lightboxIndex = -1;
+        showLightboxImage(fullUrl, caption || '', false);
     }
 
     function stepLightbox(delta) {
@@ -393,6 +437,104 @@
     }
 
     // ─────────────────────────────────────────────
+    // イベント一覧描画
+    // ─────────────────────────────────────────────
+    function formatEventTime(start, end) {
+        const s = (start || '').trim();
+        const e = (end || '').trim();
+        if (s && e) return `${s} 〜 ${e}`;
+        return s || e;
+    }
+
+    function renderEvents() {
+        const section = document.getElementById('group-events-section');
+        const list = document.getElementById('group-events-list');
+        if (!section || !list) return;
+
+        const badge = document.getElementById('events-badge-text');
+        const title = document.getElementById('events-title-text');
+        const sub = document.getElementById('events-sub-text');
+        if (badge) badge.textContent = t('eventsBadge');
+        if (title) title.textContent = t('eventsTitle');
+        if (sub) sub.textContent = t('eventsSub');
+
+        if (!state.events || state.events.length === 0) {
+            section.classList.add('hidden');
+            list.innerHTML = '';
+            return;
+        }
+
+        section.classList.remove('hidden');
+        list.innerHTML = state.events.map((ev, idx) => {
+            const imgUrl = ev.imageUrl ? escapeHtml(resolveApiUrl(ev.imageUrl)) : '';
+            const evTitle = escapeHtml(ev.title || '');
+            const evDate = escapeHtml(ev.eventDate || '');
+            const evTime = escapeHtml(formatEventTime(ev.eventTime, ev.endTime));
+            const evLoc = escapeHtml(ev.location || '');
+            const evPeople = escapeHtml(ev.people || '');
+            const evNotes = escapeHtml(ev.notes || '');
+
+            return `
+                <article class="bg-white rounded-3xl shadow-md hover:shadow-xl border border-orange-100 overflow-hidden flex flex-col transition-all duration-300">
+                    ${imgUrl ? `
+                    <button type="button" data-event-img="${idx}"
+                        class="group relative aspect-[16/9] w-full overflow-hidden bg-orange-50 focus:outline-none">
+                        <img src="${imgUrl}" alt="${evTitle}" loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                        <span class="absolute bottom-2.5 right-2.5 bg-black/60 text-white text-[11px] px-2.5 py-1 rounded-full opacity-90 group-hover:opacity-100 transition flex items-center gap-1">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </span>
+                    </button>` : ''}
+                    <div class="p-6 flex flex-col flex-1 space-y-3">
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            ${evDate ? `
+                            <span class="inline-flex items-center gap-1.5 bg-orange-50 text-orange-700 border border-orange-200 px-2.5 py-1 rounded-full font-bold">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>${evDate}</span>
+                            </span>` : ''}
+                            ${evTime ? `
+                            <span class="inline-flex items-center gap-1.5 bg-teal-50 text-teal-700 border border-teal-200 px-2.5 py-1 rounded-full font-bold">
+                                <i class="fa-regular fa-clock"></i>
+                                <span>${evTime}</span>
+                            </span>` : ''}
+                        </div>
+                        <h3 class="font-friendly text-lg md:text-xl font-bold text-gray-900 leading-snug">
+                            ${evTitle}
+                        </h3>
+                        <div class="space-y-2 text-xs text-gray-600 pt-1">
+                            ${evLoc ? `
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-location-dot text-orange-500 mt-0.5 shrink-0"></i>
+                                <span><strong class="text-gray-700">${escapeHtml(t('eventLocation'))}:</strong> ${evLoc}</span>
+                            </div>` : ''}
+                            ${evPeople ? `
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-users text-teal-600 mt-0.5 shrink-0"></i>
+                                <span><strong class="text-gray-700">${escapeHtml(t('eventPeople'))}:</strong> ${evPeople}</span>
+                            </div>` : ''}
+                            ${evNotes ? `
+                            <div class="flex items-start gap-2 bg-amber-50/70 border border-amber-100 rounded-xl p-3 text-gray-700">
+                                <i class="fa-solid fa-note-sticky text-amber-500 mt-0.5 shrink-0"></i>
+                                <div class="whitespace-pre-wrap leading-relaxed"><strong class="text-gray-800">${escapeHtml(t('eventNotes'))}:</strong> ${evNotes}</div>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join('');
+
+        list.querySelectorAll('[data-event-img]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.getAttribute('data-event-img'), 10);
+                const ev = state.events[idx];
+                if (ev && ev.imageUrl) {
+                    openSingleImageLightbox(resolveApiUrl(ev.imageUrl), ev.title || '');
+                }
+            });
+        });
+    }
+
+    // ─────────────────────────────────────────────
     // API 呼び出し
     // ─────────────────────────────────────────────
     async function loadNotice() {
@@ -425,6 +567,21 @@
         renderGallery();
     }
 
+    async function loadEvents() {
+        const section = document.getElementById('group-events-section');
+        if (!section) return;
+        try {
+            const res = await fetch(`${API_BASE}/api/public/group-activities/${GROUP_ID}/events`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            state.events = (data && Array.isArray(data.events)) ? data.events : [];
+        } catch (err) {
+            console.warn('Events API error:', err);
+            state.events = [];
+        }
+        renderEvents();
+    }
+
     function init() {
         const noticeBar = document.getElementById('header-notice-bar');
         if (noticeBar) {
@@ -449,11 +606,13 @@
 
         window.addEventListener('languageChanged', () => {
             updateHeaderNoticeUI();
+            renderEvents();
             renderGallery();
         });
 
         updateHeaderNoticeUI();
         loadNotice();
+        loadEvents();
         loadImages();
     }
 
@@ -463,5 +622,5 @@
         init();
     }
 
-    window.GroupInfo = { openNoticeModal, openLightbox, loadNotice, loadImages };
+    window.GroupInfo = { openNoticeModal, openLightbox, openSingleImageLightbox, loadNotice, loadEvents, loadImages };
 })();
